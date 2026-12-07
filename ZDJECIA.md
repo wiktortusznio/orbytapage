@@ -4,14 +4,16 @@ Strona działa bez zdjęć: w ich miejscu stoją zaślepki z opisem.
 Gdy wgrasz pliki do `public/zdjecia/` (dokładnie pod nazwami z tabeli), pojawią się na stronie
 przy najbliższej publikacji. Kodu nie trzeba ruszać.
 
-## Jak przygotować pliki
+## Jak dodać zdjęcia
 1. Wygeneruj obraz w Gemini (prompt niżej, po angielsku).
-2. Przytnij do podanych proporcji.
-3. Zapisz w formacie **WebP** w dwóch szerokościach: **800 px** i **1600 px**,
-   jako `NAZWA-800.webp` i `NAZWA-1600.webp` (np. `hero-halo-800.webp`, `hero-halo-1600.webp`).
-   Wystarczy też jeden z dwóch rozmiarów, wtedy strona użyje tego, który jest.
-   Darmowe narzędzie: squoosh.app (jakość ok. 80).
-4. Wrzuć do `public/zdjecia/` na GitHubie (Add file → Upload files) i zatwierdź.
+2. Zapisz jako **JPG lub PNG** pod nazwą z tabeli (np. `hero-halo.jpg`). Wielkość liter i podwójne
+   rozszerzenie (`.jpg.jpg`) nie przeszkadzają, ale **nazwa musi się zgadzać** (np. `halo-detal`, nie `halo-detail`).
+3. Wrzuć plik do folderu `zdjecia-oryginaly/` (albo `public/zdjecia/`) na GitHubie: Add file → Upload files.
+4. Przy publikacji strona sama zamienia zdjęcia na lekki format WebP (800 px + pełny rozmiar, max 1600 px)
+   i podmienia zaślepki. Kodu nie trzeba ruszać.
+
+Najlepiej, żeby obraz miał **co najmniej 1600 px szerokości** (ostrzejszy na dużych ekranach).
+Proporcje mogą się lekko różnić, strona sama przytnie brzegi.
 
 Wspólny styl wszystkich renderów: ciemne studio, czarne tło, akcent świetlny w kolorze
 **kwaśnej limonki #C6FF3D** z delikatną fioletowo-niebieską poświatą, **bez napisów, bez logotypów,
@@ -23,7 +25,7 @@ bez znaków wodnych**.
 | `halo-setup` | 16:9 | Sekcja „Jak to działa” | Całe biurko nocą, efekt po montażu |
 | `halo-detal` | 4:3 | Specyfikacja | Zbliżenie diod i klipsa montażowego |
 | `halo-pudelko` | 4:3 | „Co jest w pudełku” | Zawartość pudełka ułożona z góry |
-| `og-image.jpg` | 1200×630 px (JPG, jeden plik) | Podgląd linku w social media | Produkt + poświata, dużo wolnego miejsca |
+| `og-image` | ok. 1,9:1 (strona przytnie do 1200×630) | Podgląd linku w social media | Produkt + poświata, dużo wolnego miejsca |
 
 ---
 
@@ -58,9 +60,14 @@ Photorealistic macro close-up of a row of tiny RGB LED chips inside a slim matte
 Photorealistic top-down flat lay on a matte black surface: a slim black LED light bar, a small black desk stand, a coiled USB-C cable, a compact black power adapter, four small transparent mounting clips, a folded blank instruction card, all neatly arranged in a grid with even spacing, thin acid-lime (#C6FF3D) light accent glowing from the light bar, dark studio lighting, premium unboxing aesthetic, 4:3 aspect ratio, no text, no logos, no labels, no watermarks
 ```
 
-### 5. `og-image.jpg` (1200×630 px)
+### 5. `og-image` (1200×630 px)
 **Opis:** obrazek do podglądu linku. Produkt z poświatą po prawej, po lewej dużo czarnej przestrzeni.
 
 ```
 Photorealistic product render of a slim black LED light bar glowing acid-lime (#C6FF3D), placed on the right third of the frame, casting a soft glow and subtle violet-blue haze, large empty near-black negative space on the left, dark studio environment, premium tech launch aesthetic, 1.91:1 aspect ratio, no text, no logos, no watermarks
 ```
+
+---
+
+## Stan
+Wszystkie 5 zdjęć jest dodane (`zdjecia-oryginaly/`) i widoczne na stronie.
