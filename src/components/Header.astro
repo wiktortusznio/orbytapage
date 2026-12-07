@@ -1,0 +1,93 @@
+---
+import { site } from '../data/site';
+import { pln } from '../lib/format';
+const nav = [
+  ['#funkcje', 'Funkcje'],
+  ['#jak-dziala', 'Jak działa'],
+  ['#porownanie', 'Porównanie'],
+  ['#specyfikacja', 'Specyfikacja'],
+  ['#cena', 'Cena'],
+  ['#faq', 'FAQ'],
+];
+---
+<header class="hdr" data-header>
+  <div class="wrap hdr-in">
+    <a href="#top" class="logo" aria-label={`${site.fullName}: na górę strony`}>
+      <svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.6"/><circle cx="12" cy="12" r="2.4" fill="currentColor"/></svg>
+      <span>{site.brand}</span>
+    </a>
+    <nav aria-label="Sekcje strony">
+      <ul>
+        {nav.map(([href, label]) => <li><a href={href}>{label}</a></li>)}
+      </ul>
+    </nav>
+    <button class="btn btn-primary hdr-cta" type="button" data-buy="solo" data-magnetic>
+      Kup · {pln(site.bundles[0].price)}
+    </button>
+    <a class="hdr-price" href="#cena">Cennik</a>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: fixed;
+    inset: 0 0 auto;
+    z-index: 50;
+    transition: background 0.4s, backdrop-filter 0.4s, border-color 0.4s, transform 0.4s var(--ease);
+    border-bottom: 1px solid transparent;
+  }
+  :global(.is-scrolled) .hdr {
+    background: rgba(7, 8, 11, 0.72);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-color: var(--line);
+  }
+  /* przewijasz w dół – nagłówek się chowa, w górę – wraca */
+  :global(.is-hidden-hdr) .hdr { transform: translateY(-100%); }
+  .hdr-in { display: flex; align-items: center; gap: var(--s-5); height: 68px; }
+  .logo {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    font-family: var(--f-display);
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    text-decoration: none;
+    font-size: 1.05rem;
+    color: var(--text);
+  }
+  .logo svg { color: var(--accent); filter: drop-shadow(0 0 6px var(--accent-glow)); transition: transform 0.6s var(--ease); }
+  .logo:hover svg { transform: rotate(180deg) scale(1.1); }
+  nav { margin-left: auto; display: none; }
+  nav ul { display: flex; gap: var(--s-1); list-style: none; margin: 0; padding: 0; }
+  nav a {
+    display: block;
+    padding: var(--s-2) var(--s-3);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    text-decoration: none;
+    color: var(--muted);
+    border-radius: var(--r-pill);
+    transition: color 0.2s, background 0.2s;
+  }
+  nav a:hover { color: var(--text); background: var(--surface-2); }
+  nav a.is-active { color: var(--accent); }
+  .hdr-cta { display: none; min-height: 42px; padding: 0 var(--s-4); font-size: var(--fs-xs); }
+  .hdr-price {
+    margin-left: auto;
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    text-decoration: none;
+    padding: var(--s-2) var(--s-3);
+    border: 1px solid var(--line-strong);
+    border-radius: var(--r-pill);
+  }
+  @media (min-width: 1024px) {
+    nav { display: block; }
+    .hdr-cta { display: inline-flex; }
+    .hdr-price { display: none; }
+  }
+</style>

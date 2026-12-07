@@ -1,0 +1,76 @@
+---
+import { site } from '../data/site';
+import { pln } from '../lib/format';
+const solo = site.bundles[0];
+---
+<section id="cena" class="section pricing">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker mono-label">07 / Cena</p>
+      <h2>Jedna albo dwie. Matematyka gra po Twojej stronie.</h2>
+    </div>
+
+    <div class="p-grid">
+      {site.bundles.map((b, i) => {
+        const unit = b.price / b.qty;
+        const save = solo.price * b.qty - b.price;
+        return (
+          <article class={`p-card glass reveal ${b.featured ? 'is-featured' : ''}`} style={`--d:${i}`} data-glow>
+            {b.featured && <p class="badge">Taniej za sztukę</p>}
+            <h3>{b.name}</h3>
+            <p class="p-tag">{b.tagline}</p>
+            <p class="p-price">
+              <span class="p-amount">{pln(b.price)}</span>
+              {b.regularPrice && <s class="p-reg"><span class="sr-only">Cena regularna: </span>{pln(b.regularPrice)}</s>}
+            </p>
+            <p class="p-unit">
+              {b.qty > 1 ? <>{pln(unit)} / szt.{save > 0 && <> · <span class="accent">{pln(save)} mniej</span> niż {b.qty} × Solo</>}</> : <>za 1 sztukę</>}
+            </p>
+            <ul class="p-list">
+              {b.includes.map((t) => <li>{t}</li>)}
+            </ul>
+            <button type="button" class={`btn btn-block btn-lg ${b.featured ? 'btn-primary' : 'btn-ghost'}`} data-buy={b.id} data-magnetic>
+              Kup teraz <span class="arrow" aria-hidden="true">→</span>
+            </button>
+          </article>
+        );
+      })}
+    </div>
+    <p class="p-note mono-label reveal">Ceny przykładowe, brutto · dostawa {site.shipping.days} · darmowa od {pln(site.shipping.freeFrom)}</p>
+  </div>
+</section>
+
+<style>
+  .p-grid { display: grid; gap: var(--s-5); max-width: 940px; }
+  .p-card { padding: var(--s-6) var(--s-5); display: flex; flex-direction: column; gap: var(--s-3); }
+  .p-card > .badge { align-self: flex-start; }
+  .p-card h3 { font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); font-weight: 800; text-transform: uppercase; }
+  .p-tag { color: var(--muted); }
+  .p-price { display: flex; align-items: baseline; gap: var(--s-3); margin-top: var(--s-3); }
+  .p-amount { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.6rem, 2rem + 2.4vw, 3.8rem); line-height: 1; letter-spacing: -0.04em; }
+  .p-reg { color: var(--dim); }
+  .p-unit { font-size: var(--fs-sm); color: var(--muted); }
+  .p-list { list-style: none; margin: var(--s-3) 0 var(--s-4); padding: var(--s-4) 0 0; border-top: 1px solid var(--line); display: grid; gap: var(--s-2); font-size: var(--fs-sm); }
+  .p-list li { display: flex; gap: var(--s-3); }
+  .p-list li::before { content: '+'; color: var(--accent); font-weight: 700; }
+  .is-featured { border-color: rgba(198, 255, 61, 0.45); box-shadow: var(--glow); }
+  .is-featured .p-amount { color: var(--accent); text-shadow: 0 0 30px rgba(198, 255, 61, 0.3); }
+  .badge {
+    justify-self: start;
+    padding: var(--s-1) var(--s-3);
+    border-radius: var(--r-pill);
+    background: var(--accent);
+    color: var(--accent-ink);
+    font-size: var(--fs-xs);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+  .p-note { margin-top: var(--s-5); }
+  @media (min-width: 760px) {
+    .p-grid { grid-template-columns: 1fr 1fr; margin-inline: auto; align-items: stretch; }
+    .p-card { padding: var(--s-7) var(--s-6); }
+    .p-card .btn { margin-top: auto; }
+    .p-note { text-align: center; }
+  }
+</style>

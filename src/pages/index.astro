@@ -1,0 +1,44 @@
+---
+import Base from '../layouts/Base.astro';
+import Header from '../components/Header.astro';
+import Hero from '../components/Hero.astro';
+import Marquee from '../components/Marquee.astro';
+import Problem from '../components/Problem.astro';
+import Features from '../components/Features.astro';
+import HowItWorks from '../components/HowItWorks.astro';
+import Compare from '../components/Compare.astro';
+import Specs from '../components/Specs.astro';
+import Reviews from '../components/Reviews.astro';
+import Pricing from '../components/Pricing.astro';
+import Guarantees from '../components/Guarantees.astro';
+import Faq from '../components/Faq.astro';
+import FinalCta from '../components/FinalCta.astro';
+import Newsletter from '../components/Newsletter.astro';
+import Footer from '../components/Footer.astro';
+import BuyModal from '../components/BuyModal.astro';
+import StickyBuyBar from '../components/StickyBuyBar.astro';
+---
+<Base schema>
+  <Header />
+  <main id="main">
+    <Hero />
+    <Marquee />
+    <Problem />
+    <Features />
+    <HowItWorks />
+    <Compare />
+    <Specs />
+    <Reviews />
+    <Pricing />
+    <Guarantees />
+    <Faq />
+    <FinalCta />
+    <Newsletter />
+  </main>
+  <Footer />
+  <StickyBuyBar />
+  <BuyModal />
+  <script>
+    import '../scripts/effects.js';
+  </script>
+</Base>

@@ -1,0 +1,13 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+<LegalPage title="Polityka prywatności" description={`Polityka prywatności sklepu ${site.fullName}.`}>
+  <p><span class="todo">[DO UZUPEŁNIENIA]</span> To zaślepka. Marka {site.brand} jest fikcyjna, a ta strona nie zbiera żadnych danych.</p>
+  <h2>Administrator danych</h2>
+  <p><span class="todo">[DO UZUPEŁNIENIA: nazwa firmy, adres, NIP, e-mail]</span></p>
+  <h2>Newsletter</h2>
+  <p>W wersji demo formularz newslettera niczego nie wysyła. W prawdziwym sklepie opisujemy tu cel, podstawę prawną (zgoda), czas przechowywania danych i prawa osoby, której dane dotyczą.</p>
+  <h2>Pliki cookies</h2>
+  <p>Ta strona nie używa plików cookies ani narzędzi analitycznych. Czcionki są hostowane lokalnie.</p>
+</LegalPage>

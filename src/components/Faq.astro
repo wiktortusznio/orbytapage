@@ -1,0 +1,53 @@
+---
+import { site } from '../data/site';
+---
+<section id="faq" class="section">
+  <div class="wrap faq-grid">
+    <div class="sec-head reveal">
+      <p class="kicker mono-label">08 / FAQ</p>
+      <h2>Pytania, które i tak padną.</h2>
+      <p>Nie ma tu Twojego? Napisz: <a href={`mailto:${site.email}`}>{site.email}</a> <span class="mono-label">(adres przykładowy)</span></p>
+    </div>
+    <div class="faq">
+      {site.faq.map((f, i) => (
+        <details class="reveal" style={`--d:${i}`}>
+          <summary><span class="fq-n mono-label">0{i + 1}</span><span class="fq-q">{f.q}</span><span class="pm" aria-hidden="true"></span></summary>
+          <p>{f.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .faq-grid { display: grid; gap: var(--s-5); }
+  .faq { border-top: 1px solid var(--line); }
+  details { border-bottom: 1px solid var(--line); }
+  summary {
+    display: grid;
+    grid-template-columns: auto 1fr auto;
+    gap: var(--s-4);
+    align-items: center;
+    padding: var(--s-5) 0;
+    cursor: pointer;
+    list-style: none;
+    font-weight: 700;
+    transition: color 0.2s;
+  }
+  summary::-webkit-details-marker { display: none; }
+  summary:hover { color: var(--accent); }
+  .fq-n { color: var(--dim); }
+  .pm { position: relative; width: 28px; height: 28px; border-radius: 50%; border: 1px solid var(--line-strong); transition: transform 0.4s var(--ease), border-color 0.3s, background 0.3s; }
+  .pm::before, .pm::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 1.5px; margin: -0.75px 0 0 -5px; background: currentColor; }
+  .pm::after { transform: rotate(90deg); transition: transform 0.4s var(--ease); }
+  details[open] .pm { transform: rotate(180deg); border-color: var(--accent); background: var(--accent); color: var(--accent-ink); }
+  details[open] .pm::after { transform: rotate(0deg); }
+  details p { padding: 0 0 var(--s-5) calc(2.2rem + var(--s-4)); color: var(--muted); max-width: 44rem; }
+  details[open] p { animation: open 0.45s var(--ease); }
+  @keyframes open { from { opacity: 0; transform: translateY(-6px); } }
+  @media (max-width: 599px) { details p { padding-left: 0; } }
+  @media (min-width: 960px) {
+    .faq-grid { grid-template-columns: 0.8fr 1.2fr; gap: var(--s-8); align-items: start; }
+    .faq-grid .sec-head { position: sticky; top: 100px; }
+  }
+</style>

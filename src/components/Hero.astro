@@ -1,0 +1,356 @@
+---
+import { site } from '../data/site';
+import { pln } from '../lib/format';
+import { photoSizes } from '../lib/photos';
+import Photo from './Photo.astro';
+const solo = site.bundles[0];
+const hasPhoto = photoSizes('hero-halo').length > 0;
+const first = site.scenes[0];
+---
+<section id="top" class="hero" data-hero style={`--halo:${first.color}`}>
+  <div class="wrap">
+    <p class="hero-kicker mono-label reveal">
+      <span>{site.fullName}</span>
+      <span class="sep" aria-hidden="true"></span>
+      <span>Ambient light · v1.0</span>
+    </p>
+
+    <h1 class="hero-title">
+      <span class="line reveal" style="--d:1">Monitor świeci.</span>
+      <span class="line reveal" style="--d:2">Pokój <span class="outline">nie.</span></span>
+    </h1>
+
+    <div class="hero-grid">
+      <div class="hero-copy reveal" style="--d:3">
+        <p class="lead">
+          Halo podświetla ścianę za monitorem w kolorach z ekranu. Reszta pokoju przestaje wyglądać jak piwnica.
+        </p>
+        <ul class="hero-facts" aria-label="Najważniejsze parametry">
+          <li><span class="accent">&lt;50 ms</span> sync</li>
+          <li><span class="accent">48</span> stref</li>
+          <li><span class="accent">2 min</span> montaż</li>
+        </ul>
+      </div>
+
+      <div class="stage-wrap" data-tilt>
+        <div class="stage" aria-hidden={!hasPhoto ? 'true' : undefined}>
+          <div class="glow"></div>
+          <svg class="ring" viewBox="0 0 400 400">
+            <circle cx="200" cy="200" r="190" pathLength="100" />
+            <circle cx="200" cy="200" r="160" pathLength="100" />
+          </svg>
+          {hasPhoto ? (
+            <Photo name="hero-halo" alt={`${site.fullName} za monitorem, świeci na ścianę`} ratio={[16, 10]} label="Render produktu" eager sizes="(min-width: 1024px) 620px, 92vw" class="hero-photo" />
+          ) : (
+            <div class="device">
+              <div class="monitor">
+                <div class="screen">
+                  <span class="scr-grid"></span>
+                  <span class="scr-sun"></span>
+                  <span class="scr-label" data-scene-note>scena: {first.label.toLowerCase()} · {first.note}</span>
+                </div>
+              </div>
+              <div class="neck"></div>
+              <div class="foot"></div>
+              <span class="ph-tag">zaślepka renderu · zdjecia/hero-halo-800.webp</span>
+            </div>
+          )}
+        </div>
+
+        <div class="scenes" role="group" aria-label="Wypróbuj sceny światła">
+          {site.scenes.map((s, i) => (
+            <button type="button" class="chip" data-scene={s.id} data-color={s.color} data-note={`scena: ${s.label.toLowerCase()} · ${s.note}`} aria-pressed={i === 0 ? 'true' : 'false'} style={`--c:${s.color}`}>
+              <span class="dot" aria-hidden="true"></span>{s.label}
+            </button>
+          ))}
+        </div>
+      </div>
+
+      <div class="hero-buy reveal" style="--d:4">
+        <p class="price">
+          <span class="mono-label">Cena / 1 szt.</span>
+          <span class="amount">{pln(solo.price)}</span>
+          {solo.regularPrice && <s class="regular">{pln(solo.regularPrice)}</s>}
+        </p>
+        <div class="hero-actions">
+          <button type="button" class="btn btn-primary btn-lg" data-buy="solo" data-magnetic>
+            Kup teraz <span class="arrow" aria-hidden="true">→</span>
+          </button>
+          <a href="#jak-dziala" class="btn btn-ghost">Jak to działa</a>
+        </div>
+        <ul class="assure" aria-label="Warunki">
+          <li>Darmowa dostawa</li>
+          <li>{site.returnsDays} dni na zwrot</li>
+          <li>{site.warrantyYears} lata gwarancji</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <a href="#problem" class="scroll-cue" aria-label="Przewiń do dalszej części">
+    <span></span>
+  </a>
+</section>
+
+<style>
+  .hero {
+    --hy: 0;
+    position: relative;
+    padding-top: calc(68px + var(--s-7));
+    padding-bottom: var(--s-8);
+    min-height: 100svh;
+    overflow: hidden;
+  }
+  .hero-kicker { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-3); margin: 0 0 var(--s-5); }
+  .hero-kicker .sep { width: 40px; height: 1px; background: var(--line-strong); }
+
+  .hero-title {
+    font-size: var(--fs-h1);
+    line-height: 1.08;
+    letter-spacing: -0.04em;
+    text-transform: uppercase;
+  }
+  .hero-title .line { display: block; }
+  /* przy przewijaniu tytuł rozjeżdża się na boki */
+  .hero-title .line:first-child { transform: translateX(calc(var(--hy) * -8%)); }
+  .hero-title .line:last-child { transform: translateX(calc(var(--hy) * 8%)); }
+  .js .hero-title .line.reveal:not(.is-in) { transform: translateY(40px); }
+  /* „NIE.” jest zgaszone, a przy przewijaniu zapala się kolorem sceny */
+  .outline {
+    color: color-mix(in srgb, var(--halo) calc(var(--hy) * 220%), #6b7180);
+    text-shadow: 0 0 calc(var(--hy) * 60px) color-mix(in srgb, var(--halo) 60%, transparent);
+    transition: color 0.6s, text-shadow 0.6s;
+  }
+
+  .hero-grid {
+    display: grid;
+    gap: var(--s-6);
+    margin-top: var(--s-6);
+  }
+  .lead { font-size: var(--fs-lg); color: var(--muted); max-width: 30rem; }
+  .lead::first-line { color: var(--text); }
+  .hero-facts {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--s-2) var(--s-5);
+    list-style: none;
+    margin: var(--s-5) 0 0;
+    padding: 0;
+    font-size: var(--fs-sm);
+    color: var(--muted);
+  }
+  .hero-facts .accent { font-weight: 700; }
+
+  /* ── Scena z produktem ── */
+  .stage-wrap {
+    --rx: 0deg;
+    --ry: 0deg;
+    position: relative;
+    perspective: 1200px;
+    order: 3;
+  }
+  .stage {
+    position: relative;
+    aspect-ratio: 16 / 11;
+    display: grid;
+    place-items: center;
+    transform: rotateX(calc(var(--rx) + var(--hy) * 14deg)) rotateY(var(--ry)) scale(calc(1 - var(--hy) * 0.08));
+    transform-style: preserve-3d;
+    transition: transform 0.5s var(--ease);
+  }
+  .glow {
+    position: absolute;
+    inset: 4% 2%;
+    border-radius: 50%;
+    background:
+      radial-gradient(closest-side, color-mix(in srgb, var(--halo) 85%, white 15%), transparent 70%),
+      radial-gradient(closest-side, color-mix(in srgb, var(--halo) 50%, transparent), transparent);
+    filter: blur(38px);
+    opacity: calc(0.55 + var(--hy) * 0.4);
+    transform: scale(calc(0.9 + var(--hy) * 0.5));
+    transition: background 0.8s;
+    animation: breathe 5s ease-in-out infinite;
+  }
+  @keyframes breathe {
+    50% { opacity: 0.85; scale: 1.06; }
+  }
+  .ring {
+    position: absolute;
+    width: 92%;
+    height: auto;
+    aspect-ratio: 1;
+    max-height: 120%;
+    fill: none;
+    stroke: var(--halo);
+    stroke-width: 1;
+    opacity: 0.55;
+    transform: rotate(calc(var(--sp) * 540deg));
+    transition: stroke 0.8s;
+  }
+  .ring circle:first-child { stroke-dasharray: 2 4; animation: spin 40s linear infinite; transform-origin: center; }
+  .ring circle:last-child { stroke-dasharray: 30 70; stroke-width: 1.6; filter: drop-shadow(0 0 6px var(--halo)); animation: spin 12s linear infinite reverse; transform-origin: center; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+
+  .device { position: relative; width: 64%; display: grid; justify-items: center; }
+  .monitor {
+    width: 100%;
+    aspect-ratio: 16 / 9.5;
+    padding: 2.2%;
+    border-radius: 10px;
+    background: #050608;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    box-shadow:
+      0 0 0 1px rgba(0, 0, 0, 0.6),
+      0 0 60px 6px color-mix(in srgb, var(--halo) 45%, transparent),
+      0 0 140px 30px color-mix(in srgb, var(--halo) 22%, transparent);
+    transition: box-shadow 0.8s;
+  }
+  .screen {
+    position: relative;
+    height: 100%;
+    border-radius: 4px;
+    overflow: hidden;
+    background:
+      radial-gradient(120% 90% at 50% 120%, color-mix(in srgb, var(--halo) 70%, transparent), transparent 60%),
+      linear-gradient(180deg, #0b0d14, #11131c);
+    transition: background 0.8s;
+  }
+  .scr-grid {
+    position: absolute;
+    inset: 45% -20% 0;
+    background-image:
+      linear-gradient(to right, color-mix(in srgb, var(--halo) 45%, transparent) 1px, transparent 1px),
+      linear-gradient(to bottom, color-mix(in srgb, var(--halo) 45%, transparent) 1px, transparent 1px);
+    background-size: 28px 18px;
+    transform: perspective(200px) rotateX(55deg);
+    transform-origin: top;
+    animation: drive 2.4s linear infinite;
+  }
+  @keyframes drive { to { background-position: 0 18px; } }
+  .scr-sun {
+    position: absolute;
+    left: 50%;
+    top: 22%;
+    width: 22%;
+    aspect-ratio: 1;
+    translate: -50% 0;
+    border-radius: 50%;
+    background: linear-gradient(180deg, color-mix(in srgb, var(--halo) 90%, white), color-mix(in srgb, var(--halo) 40%, transparent));
+    box-shadow: 0 0 30px var(--halo);
+    transition: background 0.8s, box-shadow 0.8s;
+  }
+  .scr-label {
+    position: absolute;
+    left: 6px;
+    top: 5px;
+    font-size: clamp(7px, 1.4vw, 10px);
+    color: rgba(255, 255, 255, 0.75);
+    letter-spacing: 0.06em;
+  }
+  .neck { width: 7%; height: 16px; background: linear-gradient(#1a1c22, #0c0d10); }
+  .foot { width: 34%; height: 6px; border-radius: 3px; background: #15171c; box-shadow: 0 10px 30px -6px color-mix(in srgb, var(--halo) 50%, transparent); }
+  .ph-tag {
+    margin-top: var(--s-3);
+    font-size: 10px;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    text-align: center;
+  }
+  .stage :global(.hero-photo) { position: relative; width: 92%; box-shadow: 0 0 80px -10px var(--halo); }
+
+  .scenes {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--s-2);
+    margin-top: var(--s-4);
+  }
+  .chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-2);
+    min-height: 44px;
+    padding: 0 var(--s-4);
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    background: rgba(7, 8, 11, 0.6);
+    backdrop-filter: blur(8px);
+    color: var(--muted);
+    font-size: var(--fs-xs);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: color 0.25s, border-color 0.25s, box-shadow 0.25s, transform 0.2s var(--ease);
+  }
+  .chip:hover { color: var(--text); border-color: var(--c); transform: translateY(-2px); }
+  .chip:active { transform: scale(0.95); }
+  .chip .dot { width: 9px; height: 9px; border-radius: 50%; background: var(--c); box-shadow: 0 0 0 0 var(--c); transition: box-shadow 0.3s; }
+  .chip[aria-pressed='true'] { color: var(--text); border-color: var(--c); box-shadow: 0 0 22px -6px var(--c), inset 0 0 0 1px var(--c); }
+  .chip[aria-pressed='true'] .dot { box-shadow: 0 0 10px 2px var(--c); }
+
+  .hero-buy { display: grid; gap: var(--s-4); }
+  .price { display: flex; flex-direction: column; gap: var(--s-1); }
+  .amount {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(2.4rem, 1.8rem + 2.4vw, 3.6rem);
+    line-height: 1;
+    letter-spacing: -0.03em;
+  }
+  .regular { color: var(--dim); }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: var(--s-3); }
+  .assure { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); font-size: var(--fs-xs); color: var(--muted); letter-spacing: 0.04em; }
+  .assure li::before { content: '✓ '; color: var(--accent); }
+
+  .scroll-cue {
+    position: absolute;
+    left: 50%;
+    bottom: var(--s-4);
+    width: 24px;
+    height: 38px;
+    translate: -50% 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    display: none;
+    opacity: calc(1 - var(--hy) * 4);
+  }
+  .scroll-cue span {
+    position: absolute;
+    left: 50%;
+    top: 7px;
+    width: 3px;
+    height: 8px;
+    margin-left: -1.5px;
+    border-radius: 2px;
+    background: var(--accent);
+    animation: cue 1.8s var(--ease) infinite;
+  }
+  @keyframes cue { 0% { transform: translateY(0); opacity: 1; } 80% { transform: translateY(14px); opacity: 0; } 100% { opacity: 0; } }
+
+  @media (max-width: 1023px) {
+    .hero-copy { order: 1; }
+    .hero-buy { order: 2; }
+  }
+
+  @media (min-width: 1024px) {
+    .hero { padding-top: calc(68px + var(--s-6)); }
+    .hero-title { text-align: center; }
+    .hero-kicker { justify-content: center; }
+    .hero-grid {
+      grid-template-columns: 1fr minmax(0, 600px) 1fr;
+      align-items: center;
+      gap: var(--s-5);
+      margin-top: var(--s-4);
+    }
+    .stage-wrap { order: 0; }
+    .hero-buy { justify-items: end; text-align: right; }
+    .assure { flex-direction: column; align-items: flex-end; }
+    .price { align-items: flex-end; }
+    .hero-actions { flex-direction: column; align-items: stretch; }
+    .scroll-cue { display: block; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .stage, .hero-title .line, .ring, .glow { transform: none !important; }
+  }
+</style>

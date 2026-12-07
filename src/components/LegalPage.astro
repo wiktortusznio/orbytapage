@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+import Footer from './Footer.astro';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+interface Props { title: string; description: string }
+const { title, description } = Astro.props;
+---
+<Base title={`${title} – ${site.fullName}`} description={`${description} Projekt koncepcyjny – marka fikcyjna.`}>
+  <main id="main" class="legal wrap">
+    <a href={url('/')} class="back mono-label">← Wróć do {site.fullName}</a>
+    <h1>{title}</h1>
+    <slot />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .legal { padding-block: var(--s-8); max-width: 46rem; }
+  .back { display: inline-block; margin-bottom: var(--s-6); text-decoration: none; }
+  .back:hover { color: var(--accent); }
+  h1 { font-size: clamp(2rem, 1.4rem + 3vw, 3.4rem); margin-bottom: var(--s-6); }
+  .legal :global(h2) { font-size: var(--fs-h3); margin: var(--s-6) 0 var(--s-3); }
+  .legal :global(p) { color: var(--muted); margin-bottom: var(--s-3); }
+</style>

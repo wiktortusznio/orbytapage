@@ -1,0 +1,83 @@
+---
+import { site } from '../data/site';
+const fmt = (v: number, d: number) => v.toFixed(d).replace('.', ',');
+---
+<section id="funkcje" class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker mono-label">02 / Funkcje</p>
+      <h2>Cztery liczby. Zero lania wody.</h2>
+      <p>Halo nie jest „kolejną taśmą RGB”. To lampa, która wie, co dzieje się na ekranie.</p>
+    </div>
+
+    <div class="f-grid">
+      {site.features.map((f, i) => (
+        <article class={`f-card glass reveal f-${f.id}`} style={`--d:${i}`} data-glow>
+          <div class="f-viz" aria-hidden="true">
+            {f.id === 'sync' && (<><span class="bar b1"></span><span class="bar b2"></span><span class="sync-lbl">ekran → ściana</span></>)}
+            {f.id === 'colors' && <span class="zones">{Array.from({ length: 24 }).map((_, z) => <i style={`--z:${z}`}></i>)}</span>}
+            {f.id === 'focus' && (<svg viewBox="0 0 60 60"><circle cx="30" cy="30" r="24" /><circle class="prog" cx="30" cy="30" r="24" pathLength="100" /></svg>)}
+            {f.id === 'app' && <span class="scenes">{Array.from({ length: 12 }).map((_, z) => <i style={`--z:${z}`}></i>)}</span>}
+          </div>
+          <p class="mono-label">{f.kicker}</p>
+          <p class="f-num">
+            {f.prefix && <span class="pre">{f.prefix}</span>}
+            <span data-count={f.value} data-decimals={f.decimals}>{fmt(f.value, f.decimals)}</span>
+            <span class="unit">{f.unit}</span>
+          </p>
+          <h3>{f.title}</h3>
+          <p class="f-text">{f.text}</p>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .f-grid { display: grid; gap: var(--s-4); }
+  .f-card { padding: var(--s-6) var(--s-5); display: grid; gap: var(--s-3); align-content: start; transition: transform 0.5s var(--ease), border-color 0.4s; }
+  .f-card:hover { transform: translateY(-4px); border-color: var(--line-strong); }
+  .f-num {
+    display: flex;
+    align-items: baseline;
+    gap: 0.15em;
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 2.2rem + 3vw, 4.6rem);
+    line-height: 1;
+    letter-spacing: -0.04em;
+    color: var(--accent);
+    text-shadow: 0 0 30px rgba(198, 255, 61, 0.25);
+    font-variant-numeric: tabular-nums;
+  }
+  .f-num .pre { font-size: 0.6em; }
+  .f-num .unit { font-family: var(--f-mono); font-size: 0.26em; font-weight: 500; letter-spacing: 0.06em; color: var(--muted); text-shadow: none; margin-left: 0.3em; }
+  .f-text { color: var(--muted); font-size: var(--fs-sm); }
+
+  /* mikroanimacje */
+  .f-viz { width: 84px; height: 48px; display: grid; align-items: center; margin-bottom: var(--s-2); }
+  .bar { height: 8px; border-radius: 4px; margin: 3px 0; background: linear-gradient(90deg, var(--violet), var(--accent), var(--blue), var(--violet)); background-size: 300% 100%; animation: slide 3s linear infinite; }
+  .b2 { animation-delay: 0.05s; opacity: 0.6; filter: blur(2px); }
+  .sync-lbl { font-size: 9px; color: var(--dim); letter-spacing: 0.08em; }
+  @keyframes slide { to { background-position: 300% 0; } }
+  .zones { display: grid; grid-template-columns: repeat(8, 1fr); gap: 3px; }
+  .zones i { aspect-ratio: 1; border-radius: 2px; background: hsl(calc(var(--z) * 15deg + 60deg) 90% 60%); opacity: 0.25; animation: zone 2.4s ease-in-out infinite; animation-delay: calc(var(--z) * 0.08s); }
+  @keyframes zone { 40% { opacity: 1; } }
+  .f-focus svg { width: 48px; height: 48px; justify-self: start; transform: rotate(-90deg); }
+  .f-focus circle { fill: none; stroke: var(--line-strong); stroke-width: 4; }
+  .f-focus .prog { stroke: #ffc46b; stroke-dasharray: 100; stroke-dashoffset: 100; stroke-linecap: round; animation: timer 6s linear infinite; }
+  @keyframes timer { to { stroke-dashoffset: 0; } }
+  .scenes { display: grid; grid-template-columns: repeat(6, 1fr); gap: 4px; }
+  .scenes i { aspect-ratio: 1; border-radius: 50%; border: 1px solid var(--line-strong); animation: pick 4.8s steps(1) infinite; animation-delay: calc(var(--z) * 0.4s); }
+  @keyframes pick { 0% { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); } 8.3% { background: transparent; box-shadow: none; } }
+
+  @media (min-width: 720px) {
+    .f-grid { grid-template-columns: 1fr 1fr; }
+    .f-card { padding: var(--s-7) var(--s-6); min-height: 340px; }
+  }
+  @media (min-width: 1200px) {
+    .f-grid { grid-template-columns: repeat(4, 1fr); }
+    .f-card { padding: var(--s-6) var(--s-5); min-height: 420px; }
+    .f-card:nth-child(even) { translate: 0 var(--s-7); }
+  }
+</style>

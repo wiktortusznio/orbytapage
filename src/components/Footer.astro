@@ -1,0 +1,40 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/url';
+const year = new Date().getFullYear();
+---
+<footer class="ft">
+  <div class="wrap ft-in">
+    <div class="ft-brand">
+      <p class="ft-logo">{site.brand}<span class="accent">.</span></p>
+      <p class="muted">Światło, które gra z Twoim ekranem.</p>
+      <p class="mono-label">Kontakt (przykładowy): <a href={`mailto:${site.email}`}>{site.email}</a></p>
+    </div>
+    <nav aria-label="Dokumenty">
+      <ul>
+        <li><a href={url('polityka-prywatnosci/')}>Polityka prywatności</a></li>
+        <li><a href={url('regulamin/')}>Regulamin</a></li>
+        <li><a href={url('/#faq')}>FAQ</a></li>
+      </ul>
+    </nav>
+  </div>
+  <div class="wrap ft-legal">
+    <p><strong>Projekt koncepcyjny – marka fikcyjna.</strong> Ceny, parametry i warunki są przykładowe. Projekt i wykonanie: {site.author}.</p>
+    <p class="mono-label">© {year} {site.brand}</p>
+  </div>
+</footer>
+
+<style>
+  .ft { border-top: 1px solid var(--line); padding-block: var(--s-8) var(--s-6); }
+  .ft-in { display: grid; gap: var(--s-6); }
+  .ft-brand { display: grid; gap: var(--s-2); }
+  .ft-logo { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.4rem, 1.5rem + 4vw, 5rem); line-height: 1; letter-spacing: -0.03em; }
+  nav ul { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-2); }
+  nav a { display: inline-block; padding: var(--s-1) 0; color: var(--muted); text-decoration: none; transition: color 0.2s; }
+  nav a:hover { color: var(--accent); }
+  .ft-legal { display: grid; gap: var(--s-3); margin-top: var(--s-7); padding-top: var(--s-5); border-top: 1px solid var(--line); font-size: var(--fs-sm); color: var(--muted); }
+  @media (min-width: 800px) {
+    .ft-in { grid-template-columns: 1fr auto; align-items: end; }
+    .ft-legal { grid-template-columns: 1fr auto; align-items: center; }
+  }
+</style>

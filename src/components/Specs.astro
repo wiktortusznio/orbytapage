@@ -1,0 +1,74 @@
+---
+import { site } from '../data/site';
+import Photo from './Photo.astro';
+---
+<section id="specyfikacja" class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker mono-label">05 / Specyfikacja</p>
+      <h2>Dla tych, którzy czytają drobny druk.</h2>
+      <p>Parametry przykładowe. Projekt koncepcyjny.</p>
+    </div>
+
+    <div class="sp-grid">
+      <div class="term glass reveal" data-glow>
+        <p class="term-bar mono-label"><span>halo.spec</span><span>rev 1.0</span></p>
+        <dl>
+          {site.specs.map(([k, v], i) => (
+            <div class="row" style={`--i:${i}`}>
+              <dt>{k}</dt>
+              <dd>{v}</dd>
+            </div>
+          ))}
+        </dl>
+      </div>
+
+      <div class="box-col">
+        <Photo name="halo-detal" alt="Zbliżenie na diody ORBYTA Halo i klips montażowy" ratio={[4, 3]} label="Zdjęcie: detal" />
+        <div class="term glass reveal" data-glow>
+          <p class="term-bar mono-label"><span>w pudełku</span><span>{site.inBox.length} poz.</span></p>
+          <ul class="box">
+            {site.inBox.map(([q, t]) => (
+              <li><span class="q accent">{q}</span>{t}</li>
+            ))}
+          </ul>
+        </div>
+        <Photo name="halo-pudelko" alt="Zawartość pudełka ORBYTA Halo ułożona na ciemnym blacie" ratio={[4, 3]} label="Zdjęcie: zawartość pudełka" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .sp-grid { display: grid; gap: var(--s-5); align-items: start; }
+  .term { padding: var(--s-2) var(--s-5) var(--s-5); border-radius: var(--r); font-size: var(--fs-sm); }
+  .term-bar {
+    display: flex;
+    justify-content: space-between;
+    padding: var(--s-3) 0;
+    margin: 0 0 var(--s-2);
+    border-bottom: 1px solid var(--line);
+  }
+  .term-bar span:first-child::before { content: '> '; color: var(--accent); }
+  dl { margin: 0; }
+  .row {
+    display: grid;
+    grid-template-columns: minmax(7.5rem, 40%) 1fr;
+    gap: var(--s-3);
+    padding: var(--s-2) 0;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.07);
+    transition: background 0.2s;
+  }
+  .row:hover { background: rgba(198, 255, 61, 0.04); }
+  .row:hover dt { color: var(--accent); }
+  dt { color: var(--dim); transition: color 0.2s; }
+  dd { margin: 0; color: var(--text); font-weight: 500; }
+  .box-col { display: grid; gap: var(--s-5); }
+  .box { list-style: none; margin: 0; padding: 0; display: grid; }
+  .box li { display: grid; grid-template-columns: 2.5rem 1fr; padding: var(--s-2) 0; border-bottom: 1px dashed rgba(255, 255, 255, 0.07); }
+  .q { font-weight: 700; }
+  @media (min-width: 960px) {
+    .sp-grid { grid-template-columns: 1.15fr 1fr; gap: var(--s-6); }
+    .sp-grid > .term { position: sticky; top: 90px; }
+  }
+</style>
