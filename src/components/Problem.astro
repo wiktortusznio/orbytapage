@@ -1,0 +1,139 @@
+---
+---
+<section id="problem" class="section problem">
+  <div class="wrap pr-grid">
+    <div>
+      <div class="sec-head reveal">
+        <p class="kicker mono-label">01 / Problem</p>
+        <h2>Biurko z 2009 roku? Naprawimy to.</h2>
+      </div>
+      <ul class="pr-list">
+        <li class="reveal" style="--d:1"><span class="n accent">01</span><p><strong>Ekran jasny, ściana czarna.</strong> Oczy ciągle skaczą między tymi dwoma światami. Robią nadgodziny. Ty też.</p></li>
+        <li class="reveal" style="--d:2"><span class="n accent">02</span><p><strong>Setup za kilka tysięcy.</strong> A oświetlenie? Sufitówka z poprzedniego lokatora.</p></li>
+        <li class="reveal" style="--d:3"><span class="n accent">03</span><p><strong>Taśma LED z promocji.</strong> Odkleiła się po tygodniu. Pilot zniknął po dwóch.</p></li>
+      </ul>
+    </div>
+
+    <div class="room-wrap reveal" style="--d:2">
+      <div class="room" data-room data-scroll>
+        <div class="room-light" aria-hidden="true"></div>
+        <div class="room-mon" aria-hidden="true"><span></span></div>
+        <div class="room-desk" aria-hidden="true"></div>
+        <p class="room-state mono-label" aria-hidden="true"><span class="off">Tryb: piwnica</span><span class="on">Tryb: Halo</span></p>
+      </div>
+      <button type="button" class="switch" role="switch" aria-checked="false" data-room-switch>
+        <span class="track" aria-hidden="true"><span class="thumb"></span></span>
+        <span class="switch-label">Włącz Halo</span>
+      </button>
+      <p class="room-hint">Kliknij przełącznik. Albo po prostu przewijaj dalej.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+  .pr-grid { display: grid; gap: var(--s-7); align-items: center; }
+  .pr-list { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--s-5); }
+  .pr-list li { display: grid; grid-template-columns: auto 1fr; gap: var(--s-4); padding-top: var(--s-4); border-top: 1px solid var(--line); }
+  .pr-list .n { font-size: var(--fs-xs); font-weight: 700; padding-top: 0.3em; }
+  .pr-list p { color: var(--muted); }
+
+  .room-wrap { display: grid; gap: var(--s-4); justify-items: start; }
+  .room {
+    --on: 0;
+    --p: 0;
+    position: relative;
+    width: 100%;
+    aspect-ratio: 4 / 3;
+    border-radius: var(--r-lg);
+    border: 1px solid var(--line);
+    background: #040406;
+    overflow: hidden;
+  }
+  /* poświata na ścianie: przełącznik albo przewinięcie do połowy sekcji */
+  .room-light {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 120%;
+    aspect-ratio: 1.6;
+    translate: -50% -50%;
+    background:
+      radial-gradient(closest-side, rgba(198, 255, 61, 0.55), rgba(107, 77, 255, 0.35) 55%, transparent 80%);
+    filter: blur(20px);
+    opacity: var(--on);
+    transform: scale(calc(0.5 + var(--on) * 0.5));
+    transition: opacity 1s var(--ease), transform 1s var(--ease);
+  }
+  .room-mon {
+    position: absolute;
+    left: 50%;
+    top: 42%;
+    width: 46%;
+    aspect-ratio: 16 / 9.5;
+    translate: -50% -50%;
+    border-radius: 6px;
+    background: #050608;
+    border: 1px solid rgba(255, 255, 255, 0.16);
+    padding: 2%;
+  }
+  .room-mon span {
+    display: block;
+    height: 100%;
+    border-radius: 3px;
+    background: linear-gradient(135deg, #e7ecf5, #b9c6dd);
+    box-shadow: 0 0 40px rgba(220, 230, 255, 0.35);
+    animation: flick 6s infinite;
+  }
+  @keyframes flick { 0%, 100% { filter: brightness(1); } 48% { filter: brightness(1); } 50% { filter: brightness(0.85); } 52% { filter: brightness(1); } }
+  .room-desk {
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 26%;
+    background: linear-gradient(180deg, rgba(255, 255, 255, calc(0.03 + var(--on) * 0.08)), rgba(255, 255, 255, 0.01));
+    border-top: 1px solid rgba(255, 255, 255, calc(0.08 + var(--on) * 0.2));
+    transition: all 1s var(--ease);
+  }
+  .room-state { position: absolute; left: var(--s-4); top: var(--s-3); margin: 0; color: var(--muted); }
+  .room-state .on { display: none; color: var(--accent); }
+  .room.is-on .room-state .on { display: inline; }
+  .room.is-on .room-state .off { display: none; }
+
+  .switch {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-3);
+    min-height: 48px;
+    padding: var(--s-2) var(--s-4) var(--s-2) var(--s-2);
+    border-radius: var(--r-pill);
+    border: 1px solid var(--line-strong);
+    background: var(--surface);
+    cursor: pointer;
+    font-size: var(--fs-sm);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    transition: border-color 0.3s, box-shadow 0.3s;
+  }
+  .switch:hover { border-color: var(--accent); }
+  .track { position: relative; width: 52px; height: 30px; border-radius: 15px; background: #1a1d24; transition: background 0.35s; }
+  .thumb {
+    position: absolute;
+    top: 3px;
+    left: 3px;
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background: var(--muted);
+    transition: transform 0.45s var(--ease), background 0.35s, box-shadow 0.35s;
+  }
+  .switch[aria-checked='true'] { border-color: var(--accent); box-shadow: 0 0 24px -8px var(--accent-glow); }
+  .switch[aria-checked='true'] .track { background: rgba(198, 255, 61, 0.2); }
+  .switch[aria-checked='true'] .thumb { transform: translateX(22px); background: var(--accent); box-shadow: 0 0 12px var(--accent-glow); }
+  .room-hint { font-size: var(--fs-xs); color: var(--dim); }
+
+  @media (min-width: 900px) {
+    .pr-grid { grid-template-columns: 1fr 1fr; gap: var(--s-8); }
+  }
+</style>

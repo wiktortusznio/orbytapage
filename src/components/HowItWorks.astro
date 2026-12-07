@@ -1,0 +1,84 @@
+---
+import { site } from '../data/site';
+import Photo from './Photo.astro';
+---
+<section id="jak-dziala" class="section how">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker mono-label">03 / Jak to działa</p>
+      <h2>Przyklej. Połącz. Zapomnij.</h2>
+      <p>Trzy kroki, ok. 3 minuty. Dłużej zajmie Ci otwarcie pudełka.</p>
+    </div>
+
+    <div class="steps-wrap" data-steps data-scroll>
+    <span class="rail" aria-hidden="true"><span class="rail-fill"></span></span>
+    <ol class="steps">
+      {site.steps.map((s, i) => (
+        <li class="step" data-step={i}>
+          <span class="node" aria-hidden="true"></span>
+          <p class="step-n mono-label">Krok {s.n} · <span class="accent">{s.time}</span></p>
+          <h3>{s.title}</h3>
+          <p class="step-t">{s.text}</p>
+        </li>
+      ))}
+    </ol>
+    </div>
+
+    <figure class="setup reveal">
+      <Photo name="halo-setup" alt="Biurko nocą: monitor z ORBYTA Halo, ściana podświetlona na limonkowo i fioletowo" ratio={[16, 9]} label="Zdjęcie: setup po 2 minutach" sizes="(min-width: 1240px) 1180px, 100vw" />
+      <figcaption class="mono-label">Tak wygląda biurko po 2 minutach montażu</figcaption>
+    </figure>
+  </div>
+</section>
+
+<style>
+  .steps-wrap { --lp: 0; position: relative; padding-left: var(--s-6); }
+  .steps {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: grid;
+    gap: var(--s-7);
+  }
+  .rail { position: absolute; left: 7px; top: 8px; bottom: 8px; width: 2px; background: var(--line); border-radius: 2px; }
+  .rail-fill {
+    position: absolute;
+    inset: 0;
+    background: var(--accent);
+    box-shadow: 0 0 12px var(--accent-glow);
+    transform-origin: top;
+    transform: scaleY(var(--lp));
+  }
+  .step { position: relative; display: grid; gap: var(--s-2); }
+  .step > :not(.node) { opacity: 0.45; transform: translateX(10px); transition: opacity 0.6s var(--ease), transform 0.6s var(--ease); }
+  .step.is-on > :not(.node) { opacity: 1; transform: none; }
+  .node {
+    position: absolute;
+    left: calc(-1 * var(--s-6));
+    top: 4px;
+    width: 16px;
+    height: 16px;
+    border-radius: 50%;
+    background: var(--bg);
+    border: 2px solid var(--line-strong);
+    transition: border-color 0.4s, box-shadow 0.4s, background 0.4s;
+  }
+  .step.is-on .node { border-color: var(--accent); background: var(--accent); box-shadow: 0 0 0 5px rgba(198, 255, 61, 0.15), 0 0 16px var(--accent-glow); }
+  .step h3 { font-size: clamp(2rem, 1.2rem + 2.4vw, 2.9rem); font-weight: 800; text-transform: uppercase; letter-spacing: -0.03em; }
+  .step-t { color: var(--muted); max-width: 26rem; }
+
+  .setup { margin: var(--s-8) 0 0; display: grid; gap: var(--s-3); }
+  .setup figcaption { text-align: right; }
+
+  @media (min-width: 900px) {
+    .steps-wrap { padding: var(--s-6) 0 0; }
+    .steps { grid-template-columns: repeat(3, 1fr); gap: var(--s-6); }
+    .rail { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; }
+    .rail-fill { transform-origin: left; transform: scaleX(var(--lp)); }
+    .node { left: 0; top: calc(-1 * var(--s-6)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .step > :not(.node) { opacity: 1; transform: none; }
+    .rail-fill { transform: none; }
+  }
+</style>

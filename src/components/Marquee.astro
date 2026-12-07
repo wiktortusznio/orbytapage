@@ -1,0 +1,79 @@
+---
+import { site } from '../data/site';
+const items = site.marquee;
+---
+<section class="mq" aria-label="Najważniejsze cechy">
+  <ul class="sr-only">
+    {items.map((t) => <li>{t}</li>)}
+  </ul>
+  <div class="mq-band" aria-hidden="true">
+    <div class="mq-track" data-marquee data-speed="0.6">
+      {[0, 1].map(() => (
+        <div class="mq-group">
+          {items.map((t) => (
+            <span class="mq-item">{t}<i></i></span>
+          ))}
+        </div>
+      ))}
+    </div>
+  </div>
+  <div class="mq-band mq-band--ghost" aria-hidden="true">
+    <div class="mq-track" data-marquee data-speed="-0.35">
+      {[0, 1].map(() => (
+        <div class="mq-group">
+          {['ORBYTA', 'HALO', 'AMBIENT', 'SYNC', 'FOCUS'].map((t) => <span class="mq-big">{t}</span>)}
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  .mq { position: relative; padding-block: var(--s-5); overflow: hidden; }
+  .mq-band {
+    border-block: 1px solid var(--line-strong);
+    background: rgba(7, 8, 11, 0.85);
+    transform: rotate(-1.6deg) scale(1.04);
+    overflow: hidden;
+    position: relative;
+    z-index: 1;
+  }
+  .mq-band--ghost {
+    background: transparent;
+    border: 0;
+    transform: rotate(-1.6deg) scale(1.04) translateY(-6px);
+    z-index: 0;
+  }
+  .mq-track { display: flex; width: max-content; will-change: transform; }
+  .mq-group { display: flex; flex-shrink: 0; }
+  .mq-item {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--s-5);
+    padding: var(--s-4) 0 var(--s-4) var(--s-5);
+    font-size: var(--fs-sm);
+    font-weight: 500;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    white-space: nowrap;
+  }
+  .mq-item i {
+    width: 8px;
+    height: 8px;
+    background: var(--accent);
+    box-shadow: 0 0 10px var(--accent-glow);
+    transform: rotate(45deg);
+  }
+  .mq-big {
+    font-family: var(--f-display);
+    font-weight: 800;
+    font-size: clamp(3rem, 2rem + 6vw, 7rem);
+    line-height: 1.1;
+    padding-right: 0.5em;
+    color: rgba(255, 255, 255, 0.045);
+    white-space: nowrap;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .mq-track { transform: none !important; }
+  }
+</style>

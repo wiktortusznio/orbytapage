@@ -1,0 +1,16 @@
+{
+  "name": "orbytapage",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "@fontsource/unbounded": "^5.2.0",
+    "@fontsource/jetbrains-mono": "^5.2.0"
+  }
+}

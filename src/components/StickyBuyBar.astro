@@ -1,0 +1,37 @@
+---
+import { site } from '../data/site';
+import { pln } from '../lib/format';
+---
+<div class="sbar" role="region" aria-label="Szybki zakup">
+  <div class="sbar-info">
+    <span class="sbar-name">{site.fullName}</span>
+    <span class="sbar-price">{pln(site.bundles[0].price)}</span>
+  </div>
+  <button type="button" class="btn btn-primary" data-buy="solo">Kup teraz</button>
+</div>
+
+<style>
+  .sbar {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 70;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--s-4);
+    min-height: var(--bar-h);
+    padding: var(--s-3) var(--gutter) calc(var(--s-3) + env(safe-area-inset-bottom));
+    background: rgba(7, 8, 11, 0.86);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-top: 1px solid var(--line-strong);
+  }
+  .sbar::before { content: ''; position: absolute; left: 0; right: 0; top: -1px; height: 1px; background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.6; }
+  .sbar-info { display: grid; line-height: 1.2; }
+  .sbar-name { font-size: var(--fs-xs); letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted); }
+  .sbar-price { font-family: var(--f-display); font-weight: 800; font-size: 1.3rem; }
+  .sbar .btn { min-height: 48px; }
+  @media (min-width: 768px) { .sbar { display: none; } }
+</style>

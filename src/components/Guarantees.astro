@@ -1,0 +1,45 @@
+---
+import { site } from '../data/site';
+const items = [
+  { big: '0 zł', label: 'Dostawa', text: `Darmowa od ${site.shipping.freeFrom} zł. Halo kosztuje więcej. Wniosek nasuwa się sam.` },
+  { big: `${site.returnsDays} dni`, label: 'Na zwrot', text: 'Nie pasuje? Odsyłasz bez tłumaczenia się. Oddajemy pieniądze.' },
+  { big: `${site.warrantyYears} lata`, label: 'Gwarancji', text: 'Coś przestanie działać? Naprawiamy albo wymieniamy.' },
+  { big: site.shipping.days.replace(' robocze', ''), label: 'Wysyłka', text: 'Dni robocze od zamówienia. Bez czekania na „partię z Azji”.' },
+];
+---
+<section class="section guar" aria-labelledby="guar-h">
+  <div class="wrap">
+    <h2 id="guar-h" class="sr-only">Gwarancje i warunki</h2>
+    <ul class="g-list">
+      {items.map((g, i) => (
+        <li class="reveal" style={`--d:${i}`}>
+          <p class="g-big">{g.big}</p>
+          <p class="mono-label">{g.label}</p>
+          <p class="g-text">{g.text}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="g-note mono-label">Warunki przykładowe – projekt koncepcyjny</p>
+  </div>
+</section>
+
+<style>
+  .guar { padding-block: var(--s-8); }
+  .g-list { list-style: none; margin: 0; padding: 0; display: grid; border-block: 1px solid var(--line); }
+  .g-list li { padding: var(--s-6) 0; display: grid; gap: var(--s-2); border-top: 1px solid var(--line); }
+  .g-list li:first-child { border-top: 0; }
+  .g-big { font-family: var(--f-display); font-weight: 800; font-size: clamp(2.2rem, 1.6rem + 2.4vw, 3.4rem); line-height: 1; color: var(--accent); letter-spacing: -0.03em; }
+  .g-text { color: var(--muted); font-size: var(--fs-sm); max-width: 22rem; }
+  .g-note { margin-top: var(--s-4); }
+  @media (min-width: 720px) {
+    .g-list { grid-template-columns: 1fr 1fr; }
+    .g-list li { padding: var(--s-6) var(--s-5); border-top: 0; border-left: 1px solid var(--line); }
+    .g-list li:nth-child(odd) { border-left: 0; padding-left: 0; }
+    .g-list li:nth-child(n + 3) { border-top: 1px solid var(--line); }
+  }
+  @media (min-width: 1100px) {
+    .g-list { grid-template-columns: repeat(4, 1fr); }
+    .g-list li:nth-child(n) { border-top: 0; border-left: 1px solid var(--line); padding-left: var(--s-5); }
+    .g-list li:first-child { border-left: 0; padding-left: 0; }
+  }
+</style>

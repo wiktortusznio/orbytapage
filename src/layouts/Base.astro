@@ -1,0 +1,76 @@
+---
+import '@fontsource/unbounded/latin-600.css';
+import '@fontsource/unbounded/latin-ext-600.css';
+import '@fontsource/unbounded/latin-800.css';
+import '@fontsource/unbounded/latin-ext-800.css';
+import '@fontsource/jetbrains-mono/latin-400.css';
+import '@fontsource/jetbrains-mono/latin-ext-400.css';
+import '@fontsource/jetbrains-mono/latin-500.css';
+import '@fontsource/jetbrains-mono/latin-ext-500.css';
+import '@fontsource/jetbrains-mono/latin-700.css';
+import '@fontsource/jetbrains-mono/latin-ext-700.css';
+import '../styles/global.css';
+import { site } from '../data/site';
+import { url } from '../lib/url';
+import { fileExists } from '../lib/photos';
+
+interface Props {
+  title?: string;
+  description?: string;
+  schema?: boolean;
+}
+const { title = site.title, description = site.description, schema = false } = Astro.props;
+const path = Astro.url.pathname.endsWith('/') ? Astro.url.pathname : Astro.url.pathname + '/';
+const canonical = new URL(path, Astro.site).href;
+const ogImage = fileExists('og-image.jpg') ? new URL(url('zdjecia/og-image.jpg'), Astro.site).href : null;
+const homeUrl = new URL(url('/'), Astro.site).href;
+
+const productLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Product',
+  name: site.fullName,
+  description: site.description,
+  brand: { '@type': 'Brand', name: site.brand },
+  category: 'Oświetlenie LED do biurka i monitora',
+  ...(ogImage ? { image: ogImage } : {}),
+  offers: site.bundles.map((b) => ({
+    '@type': 'Offer',
+    name: b.name,
+    price: b.price.toFixed(2),
+    priceCurrency: site.currency,
+    availability: `https://schema.org/${site.availability}`,
+    url: homeUrl + '#cena',
+    itemCondition: 'https://schema.org/NewCondition',
+  })),
+};
+---
+<!doctype html>
+<html lang="pl">
+  <head>
+    <meta charset="utf-8" />
+    <script is:inline>document.documentElement.classList.add('js')</script>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {site.demo && <meta name="robots" content="noindex, nofollow" />}
+    <link rel="canonical" href={canonical} />
+    <link rel="icon" type="image/svg+xml" href={url('favicon.svg')} />
+    <meta name="theme-color" content="#07080B" />
+    <meta name="color-scheme" content="dark" />
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="pl_PL" />
+    <meta property="og:site_name" content={site.fullName} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    {ogImage && <meta property="og:image" content={ogImage} />}
+    <meta name="twitter:card" content={ogImage ? 'summary_large_image' : 'summary'} />
+    {schema && <script type="application/ld+json" set:html={JSON.stringify(productLd)} />}
+  </head>
+  <body>
+    <div class="ambient" aria-hidden="true"><span></span><span></span></div>
+    <div class="progress" aria-hidden="true"></div>
+    <a class="skip" href="#main">Przejdź do treści</a>
+    <slot />
+  </body>
+</html>

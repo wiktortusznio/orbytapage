@@ -1,0 +1,15 @@
+---
+import LegalPage from '../components/LegalPage.astro';
+import { site } from '../data/site';
+---
+<LegalPage title="Regulamin" description={`Regulamin sklepu ${site.fullName}.`}>
+  <p><span class="todo">[DO UZUPEŁNIENIA]</span> To zaślepka. Marka {site.brand} jest fikcyjna, a na tej stronie nie można nic kupić.</p>
+  <h2>Dostawa</h2>
+  <p>Przykładowo: wysyłka w {site.shipping.days}, darmowa dostawa od {site.shipping.freeFrom} zł.</p>
+  <h2>Zwroty</h2>
+  <p>Przykładowo: {site.returnsDays} dni na zwrot bez podawania przyczyny.</p>
+  <h2>Gwarancja</h2>
+  <p>Przykładowo: {site.warrantyYears} lata gwarancji producenta.</p>
+  <h2>Dane sprzedawcy</h2>
+  <p><span class="todo">[DO UZUPEŁNIENIA: pełne dane firmy i procedura reklamacji]</span></p>
+</LegalPage>

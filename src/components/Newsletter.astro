@@ -1,0 +1,60 @@
+---
+import { site } from '../data/site';
+import { url } from '../lib/url';
+---
+<section id="newsletter" class="section nl">
+  <div class="wrap">
+    <div class="nl-card glass reveal" data-glow>
+      <div class="nl-copy">
+        <p class="mono-label">Newsletter</p>
+        <h2>−{site.newsletterDiscount}% na start.</h2>
+        <p class="muted">Kod rabatowy na pierwsze zamówienie i nowości raz na jakiś czas. Bez spamu, bo sami go nie znosimy.</p>
+      </div>
+      <form class="nl-form" data-newsletter data-key={site.web3formsKey} data-email={site.email} novalidate>
+        <input type="hidden" name="subject" value={`Newsletter – ${site.fullName}`} />
+        <div class="field">
+          <label for="nl-email">Adres e-mail</label>
+          <input id="nl-email" name="email" type="email" autocomplete="email" required placeholder="ty@przyklad.pl" />
+        </div>
+        <label class="consent">
+          <input type="checkbox" name="zgoda" required />
+          <span>Zgadzam się na otrzymywanie newslettera i przetwarzanie mojego adresu e-mail zgodnie z <a href={url('polityka-prywatnosci/')}>polityką prywatności</a>. Zgodę mogę wycofać w każdej chwili.</span>
+        </label>
+        <button type="submit" class="btn btn-primary btn-lg" data-magnetic>Odbierz kod <span class="arrow" aria-hidden="true">→</span></button>
+        <p class="nl-msg" role="status" aria-live="polite" data-msg></p>
+        {!site.web3formsKey && <p class="mono-label">Tryb demo: formularz niczego nie wysyła.</p>}
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .nl-card { display: grid; gap: var(--s-6); padding: var(--s-6) var(--s-5); border-radius: var(--r-lg); }
+  .nl-copy { display: grid; gap: var(--s-3); align-content: start; }
+  .nl-copy h2 { color: var(--accent); }
+  .nl-form { display: grid; gap: var(--s-4); }
+  .field { display: grid; gap: var(--s-2); }
+  label { font-size: var(--fs-sm); font-weight: 500; }
+  input[type='email'] {
+    min-height: 54px;
+    padding: 0 var(--s-4);
+    border-radius: var(--r-sm);
+    border: 1px solid var(--line-strong);
+    background: rgba(0, 0, 0, 0.4);
+    color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+  }
+  input[type='email']::placeholder { color: var(--dim); }
+  input[type='email']:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px rgba(198, 255, 61, 0.2); }
+  input[aria-invalid='true'] { border-color: #ff7a7a; }
+  .consent { display: grid; grid-template-columns: auto 1fr; gap: var(--s-3); font-size: var(--fs-xs); font-weight: 400; color: var(--muted); line-height: 1.6; }
+  .consent input { width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--accent); }
+  .consent a { color: var(--text); }
+  .nl-form .btn { justify-self: start; }
+  .nl-msg { font-size: var(--fs-sm); min-height: 1.4em; }
+  .nl-msg.is-ok { color: var(--accent); }
+  .nl-msg.is-err { color: #ff9a9a; }
+  @media (min-width: 900px) {
+    .nl-card { grid-template-columns: 1fr 1fr; padding: var(--s-7); gap: var(--s-7); }
+  }
+</style>

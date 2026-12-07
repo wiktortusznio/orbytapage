@@ -1,0 +1,74 @@
+---
+import { site } from '../data/site';
+---
+<section id="porownanie" class="section">
+  <div class="wrap">
+    <div class="sec-head reveal">
+      <p class="kicker mono-label">04 / Porównanie</p>
+      <h2>Zwykła taśma LED też świeci. Na tym podobieństwa się kończą.</h2>
+    </div>
+
+    <div class="cmp glass reveal" data-glow>
+      <table>
+        <caption class="sr-only">Porównanie ORBYTA Halo ze zwykłą taśmą LED</caption>
+        <thead>
+          <tr>
+            <th scope="col"><span class="sr-only">Cecha</span></th>
+            <th scope="col" class="c-halo">{site.fullName}</th>
+            <th scope="col" class="c-strip">Zwykła taśma LED</th>
+          </tr>
+        </thead>
+        <tbody>
+          {site.compare.map((r) => (
+            <tr>
+              <th scope="row">{r.label}</th>
+              <td class="c-halo" data-label={site.fullName}><span class="yes" aria-hidden="true"></span>{r.halo}</td>
+              <td class="c-strip" data-label="Zwykła taśma"><span class="no" aria-hidden="true"></span>{r.strip}</td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<style>
+  .cmp { padding: var(--s-2) var(--s-4); border-radius: var(--r-lg); }
+  table { width: 100%; border-collapse: collapse; font-size: var(--fs-sm); position: relative; }
+  thead th { font-size: var(--fs-xs); letter-spacing: 0.12em; text-transform: uppercase; font-weight: 700; text-align: left; padding: var(--s-4) var(--s-3); }
+  thead .c-halo { color: var(--accent); }
+  thead .c-strip { color: var(--dim); }
+  tbody tr { border-top: 1px solid var(--line); transition: background 0.25s; }
+  tbody tr:hover { background: rgba(255, 255, 255, 0.025); }
+  tbody th { text-align: left; font-weight: 500; color: var(--muted); padding: var(--s-4) var(--s-3); }
+  td { padding: var(--s-4) var(--s-3); vertical-align: top; }
+  td.c-halo { color: var(--text); font-weight: 700; }
+  td.c-strip { color: var(--muted); }
+  .yes, .no { display: inline-block; width: 8px; height: 8px; margin-right: var(--s-2); border-radius: 50%; vertical-align: 0.1em; }
+  .yes { background: var(--accent); box-shadow: 0 0 8px var(--accent-glow); }
+  .no { border: 1px solid var(--dim); }
+
+  /* Telefon: każdy wiersz to mała karta z nagłówkiem i dwiema kolumnami */
+  @media (max-width: 719px) {
+    .cmp { padding: var(--s-2) var(--s-3); }
+    thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+    tbody tr { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1) var(--s-3); padding: var(--s-4) var(--s-1); }
+    tbody tr:first-child { border-top: 0; }
+    tbody th { grid-column: 1 / -1; padding: 0 0 var(--s-1); color: var(--text); font-weight: 700; }
+    td { padding: 0; font-size: var(--fs-sm); }
+    td::before {
+      content: attr(data-label);
+      display: block;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--dim);
+      margin-bottom: 2px;
+    }
+    td.c-halo::before { color: var(--accent); }
+  }
+  @media (min-width: 720px) {
+    tbody th { width: 34%; }
+  }
+</style>
